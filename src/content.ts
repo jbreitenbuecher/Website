@@ -1,6 +1,6 @@
 import type { Locale } from './config'
 
-export type Service = { icon: 'architecture' | 'data' | 'dev' | 'integration'; title: string; text: string; points: string[] }
+export type Service = { icon: 'architecture' | 'data' | 'concept' | 'integration'; title: string; text: string; points: string[] }
 export type Project = { period: string; title: string; industry: string; role: string; challenge: string; solution: string; result: string; tech: string[] }
 export type SkillGroup = { title: string; items: string[] }
 
@@ -43,7 +43,17 @@ type Content = {
     bookings: { title: string; text: string; consent: string; button: string }
   }
   footer: { imprint: string; privacy: string; rights: string }
-  ui: { toggleTheme: string; toggleLang: string; backHome: string }
+  ui: { toggleLang: string; backHome: string }
+  comingSoon: {
+    eyebrow: string
+    title: string
+    role: string
+    lead: string
+    launch: string
+    units: { days: string; hours: string; minutes: string; seconds: string }
+    contactTitle: string
+    contactIntro: string
+  }
 }
 
 export const content: Record<Locale, Content> = {
@@ -53,24 +63,24 @@ export const content: Record<Locale, Content> = {
       eyebrow: 'SAP PLM · ERP · Produktdaten',
       title: 'Durchgängige SAP-Lösungen von der Konstruktion bis in die Produktion.',
       lead:
-        'Ich bin Johann Breitenbücher, freiberuflicher Principal Consultant, Solution Architect und Entwickler. Ich verbinde Fachprozesse im Engineering mit sauberer SAP-Technik: von der Konzeption über die Architektur bis zur Umsetzung.',
+        'Ich bin Johann Breitenbücher, freiberuflicher SAP-Berater und Lösungsarchitekt. Ich begleite Unternehmen end-to-end: von der Prozessanalyse über Konzeption und Lösungsarchitektur bis zum erfolgreichen Go-live. Fachlich fundiert und mit dem technischen Tiefgang, der Konzepte umsetzbar macht.',
       ctaPrimary: 'Projekt anfragen',
       ctaSecondary: 'Referenzprojekte',
     },
     stats: [
-      { value: '10+', label: 'Jahre SAP-Beratung & Entwicklung' },
+      { value: '10+', label: 'Jahre SAP-Beratung im PLM-Umfeld' },
       { value: '5', label: 'Branchen von Automotive bis Medizintechnik' },
-      { value: 'E2E', label: 'Konzeption, Architektur & Umsetzung aus einer Hand' },
+      { value: 'E2E', label: 'Begleitung von der Analyse bis zum Go-live' },
     ],
     about: {
       title: 'Profil',
       paragraphs: [
-        'Seit über zehn Jahren arbeite ich als SAP-Berater und Entwickler an Produktdaten- und Engineering-Prozessen im SAP-PLM-Umfeld. Mein Schwerpunkt liegt auf durchgängigen Lösungen von der Konstruktion bis in die Produktion.',
-        'In meinen Projekten verantworte ich den gesamten Lösungslebenszyklus: fachliche und technische Konzeption, Customizing, Architektur, Implementierung und Weiterentwicklung. Zu meinen Kunden zählen führende Unternehmen aus dem Maschinen- und Anlagenbau, der Automobilindustrie, der Medizintechnik, der Chemie und der Elektroindustrie.',
+        'Seit über zehn Jahren berate ich Unternehmen zu Produktdaten- und Engineering-Prozessen im SAP-PLM-Umfeld. Mein Schwerpunkt liegt auf durchgängigen Lösungen von der Konstruktion bis in die Produktion.',
+        'Ich begleite Projekte über den gesamten Lebenszyklus: Anforderungsanalyse, fachliche und technische Konzeption, Lösungsarchitektur und Customizing bis hin zur Steuerung und Qualitätssicherung der Umsetzung. Weil ich die SAP-Technik im Detail verstehe, bleiben meine Konzepte realistisch und tragfähig. Zu meinen Kunden zählen führende Unternehmen aus dem Maschinen- und Anlagenbau, der Automobilindustrie, der Medizintechnik, der Chemie und der Elektroindustrie.',
         'Über mehrere Jahre hatte ich außerdem die Produktverantwortung für ein SAP-Standardprodukt zur rollenbasierten Pflege von Materialstammdaten, das bei mehreren Kunden produktiv im Einsatz ist.',
       ],
       facts: [
-        { label: 'Rolle', value: 'Principal Consultant, Solution Architect & Developer' },
+        { label: 'Rolle', value: 'SAP-Berater & Lösungsarchitekt (Principal Consultant)' },
         { label: 'Branchen', value: 'Maschinen- und Anlagenbau, Automotive, Medizintechnik, Chemie, Elektrogeräte' },
         { label: 'Ausbildung', value: 'M. Sc. Wirtschaftsinformatik (DHBW CAS Heilbronn), B. Sc. Wirtschaftsinformatik (DHBW Mannheim)' },
         { label: 'Sprachen', value: 'Deutsch (Muttersprache), Englisch (sehr gut), Russisch (sehr gut)' },
@@ -78,45 +88,45 @@ export const content: Record<Locale, Content> = {
     },
     services: {
       title: 'Leistungen',
-      intro: 'Ganzheitliche Unterstützung: von der Prozessanalyse über die Lösungsarchitektur bis zur produktiven Umsetzung.',
+      intro: 'Beratung und Begleitung aus einer Hand: von der Prozessanalyse über die Lösungsarchitektur bis zum Go-live.',
       items: [
         {
           icon: 'architecture',
-          title: 'PLM-Beratung & Lösungsarchitektur',
-          text: 'Konzeption durchgängiger Engineering-Prozesse im SAP-Standard, zukunftssicher und nah am Clean Core.',
+          title: 'PLM-Prozessberatung',
+          text: 'Analyse und Konzeption durchgängiger Engineering-Prozesse im SAP-Standard, zukunftssicher und nah am Clean Core.',
           points: ['Produktstrukturmanagement & Variantenkonfiguration (iPPE)', 'EBOM/MBOM-Trennung mit GSS', 'Änderungsmanagement & Workflows'],
         },
         {
           icon: 'data',
           title: 'Produkt- & Stammdatenmanagement',
-          text: 'Saubere Stammdaten als Grundlage stabiler Prozesse, von der Governance bis zur automatisierten Pflege.',
+          text: 'Saubere Stammdaten als Grundlage stabiler Prozesse: Beratung von der Governance bis zur automatisierten Pflege.',
           points: ['Materialstamm, DVS, Klassifizierung, Stücklisten', 'SAP MDG & Business Partner', 'Datenqualität, Harmonisierung & Massenänderungen'],
         },
         {
-          icon: 'dev',
-          title: 'SAP-Entwicklung',
-          text: 'Wartbare, upgradesichere Implementierungen nach aktuellen SAP-Programmiermodellen.',
-          points: ['ABAP OO, ABAP RAP, CDS Views', 'SAP Fiori / UI5 / Fiori Elements, OData', 'Erweiterungen: BAdIs, In-App & Side-by-Side'],
+          icon: 'concept',
+          title: 'Lösungsarchitektur & technische Konzeption',
+          text: 'Tragfähige Architekturentscheidungen und Konzepte, die sich sauber und upgradesicher umsetzen lassen.',
+          points: ['Fit-Gap-Analysen & Lösungsdesign', 'Erweiterungs- & Clean-Core-Konzepte (In-App, Side-by-Side, SAP BTP)', 'Qualitätssicherung & Begleitung der Umsetzung'],
         },
         {
           icon: 'integration',
           title: 'Integration & S/4HANA-Transformation',
-          text: 'Anbindung von CAD/PLM- und Drittsystemen sowie die sichere Überführung von Eigenentwicklungen nach S/4HANA.',
-          points: ['SAP PDMI, ProNovia, CAD-/PLM-Anbindung (z. B. 3DEXPERIENCE, Windchill)', 'REST, SOAP, OData, SAP BTP', 'Custom-Code-Analyse & Migration'],
+          text: 'Integrationskonzepte für CAD/PLM- und Drittsysteme sowie die sichere Überführung kundeneigener Lösungen nach S/4HANA.',
+          points: ['SAP PDMI, ProNovia, CAD-/PLM-Anbindung (z. B. 3DEXPERIENCE, Windchill)', 'Schnittstellenkonzepte (REST, SOAP, OData, SAP BTP)', 'Custom-Code-Analyse & Transformationsplanung'],
         },
       ],
     },
     skills: {
       title: 'Kompetenzen',
-      intro: 'Fachliches Prozesswissen und technische Tiefe, beides aus einer Hand.',
+      intro: 'Fachliches Prozesswissen und fundiertes technisches Verständnis, beides aus einer Hand.',
       groups: [
         {
           title: 'Fachliche Schwerpunkte',
           items: ['Materialstamm', 'Dokumentenverwaltung (DVS)', 'Klassifizierung', 'Änderungsstammsätze (ECN)', 'Stücklisten', 'iPPE', 'GSS', 'EBOM/MBOM', 'Business Partner', 'SAP MDG', 'Projektsystem (PS)', 'SAP IPD', 'Advanced Process Management (APM)', 'Data Governance'],
         },
         {
-          title: 'Entwicklung & Plattformen',
-          items: ['ABAP / ABAP Objects', 'ABAP RAP', 'CDS Views & Extensions', 'OData V2/V4', 'SAP Gateway', 'SAP Fiori / UI5', 'Fiori Elements', 'Web Dynpro ABAP', 'SAP S/4HANA', 'SAP BTP', 'Adobe Forms', 'Clean Core'],
+          title: 'Technologien & Plattformen',
+          items: ['SAP S/4HANA', 'SAP BTP', 'Clean Core', 'Erweiterungskonzepte (In-App, Side-by-Side)', 'SAP Fiori / UI5', 'Fiori Elements', 'ABAP RAP', 'CDS Views', 'OData V2/V4', 'SAP Gateway'],
         },
         {
           title: 'Integration & Transformation',
@@ -133,21 +143,21 @@ export const content: Record<Locale, Content> = {
           period: '2025–2026',
           title: 'Automatisierung von Business-Partner-Prozessen',
           industry: 'Elektrotechnik DE',
-          role: 'Solution Architect & Lead Developer',
+          role: 'Solution Architect & technische Leitung',
           challenge: 'Business Partner wurden manuell über mehrere Fachbereiche angelegt und gepflegt. Das kostete viel Abstimmung und Zeit und führte zu Qualitätsproblemen.',
-          solution: 'Prozessgesteuerte, automatisierte BP-Anlage und -Änderung auf Basis von SAP-Standard-APIs, inklusive BP-Rollen und Organisationszuordnungen aus einem Workflow-System.',
+          solution: 'Konzeption einer prozessgesteuerten, automatisierten BP-Anlage und -Änderung auf Basis von SAP-Standard-APIs, inklusive BP-Rollen und Organisationszuordnungen aus einem Workflow-System, sowie Verantwortung für die Umsetzung.',
           result: 'Deutlich weniger manuelle Pflege, kürzere Durchlaufzeiten und höhere Datenqualität.',
-          tech: ['S/4HANA', 'BP-APIs (CVI, BUPA)', 'ABAP OO', 'OData'],
+          tech: ['S/4HANA', 'Business Partner', 'BP-APIs (CVI, BUPA)', 'OData'],
         },
         {
           period: '2025–2026',
           title: 'S/4HANA-Migration kundeneigener PLM-Lösungen',
           industry: 'Elektroindustrie USA',
-          role: 'Solution Architect & Lead Developer',
+          role: 'Solution Architect & technische Leitung',
           challenge: 'Zahlreiche kundeneigene PLM-Anwendungen und Schnittstellen mussten auf S/4HANA-Kompatibilität geprüft werden.',
-          solution: 'Technische Analyse der Eigenentwicklungen, Identifikation der Anpassungsbedarfe und Umsetzung, mit Schwerpunkt auf SOAP-basierten Enterprise Services.',
+          solution: 'Technische Analyse der kundeneigenen Lösungen, Bewertung der Anpassungsbedarfe und Steuerung der Umsetzung, mit Schwerpunkt auf SOAP-basierten Enterprise Services.',
           result: 'Kritische PLM-Prozesse sind für die Transformation vorbereitet, technische Risiken reduziert.',
-          tech: ['S/4HANA', 'SAP PLM', 'Enterprise Services', 'SOAP', 'ATC'],
+          tech: ['S/4HANA', 'SAP PLM', 'Enterprise Services', 'SOAP', 'Custom Code Management'],
         },
         {
           period: '2023–2024',
@@ -155,17 +165,17 @@ export const content: Record<Locale, Content> = {
           industry: 'Maschinenbau DE',
           role: 'Solution Architect',
           challenge: 'Konstruktions- und Fertigungsstückliste sollten getrennt geführt werden und trotzdem synchron bleiben.',
-          solution: 'Automatische EBOM-Erstellung, Generierung und Abgleich der SyncUnits in GSS mit Konfliktbehandlung, Synchronisation über APM-Prozesse und eigene UI5-Apps.',
+          solution: 'Lösungskonzept für die automatische EBOM-Erstellung, den Abgleich der SyncUnits in GSS mit Konfliktbehandlung und die Synchronisation über APM-Prozesse, ergänzt um kundenspezifische Fiori-Apps.',
           result: 'Beide Stücklisten bleiben ohne manuellen Abgleich konsistent, die Datenqualität ist gestiegen.',
-          tech: ['SAP GSS', 'Stücklisten', 'APM', 'ABAP OO', 'UI5'],
+          tech: ['SAP GSS', 'Stücklisten', 'EBOM/MBOM', 'APM', 'Fiori'],
         },
         {
           period: 'seit 2022',
           title: 'Engineering-Änderungsprozesse mit APM',
           industry: 'Automobilindustrie DE',
-          role: 'Senior Consultant & Developer',
+          role: 'Senior Consultant',
           challenge: 'Änderungsprozesse sollten aus einem externen PLM-System gestartet, über SAP-Daten (MDG, ECN, Formulare) gesteuert und extern überwacht werden.',
-          solution: 'Integration von MDG-Change-Requests, ein Service zur Auswertung der Prozessdaten, Trigger aus dem PLM-System und die automatische Erzeugung von Adobe-Formularen.',
+          solution: 'Konzeption der Integration von MDG-Change-Requests, eines Services zur Auswertung der Prozessdaten, des Integrationspunkts zum PLM-System sowie automatisch erzeugter Prozessformulare.',
           result: 'Der Kundenprozess wird passgenau unterstützt, das Mandat läuft kontinuierlich seit 2022.',
           tech: ['APM', 'SAP MDG', 'Fiori Elements', 'OData', 'UI5'],
         },
@@ -173,11 +183,11 @@ export const content: Record<Locale, Content> = {
           period: '2024–2025',
           title: 'Integration 3DEXPERIENCE ↔ SAP PDMI',
           industry: 'Automobilindustrie UK',
-          role: 'Senior Developer im Integrationsteam',
+          role: 'Senior Consultant im Integrationsteam',
           challenge: 'Konstruktionsdaten aus 3DEXPERIENCE sollten ohne manuelle Nachpflege in SAP ankommen.',
-          solution: 'Implementierung von Schnittstellenkomponenten nach SAP PDMI und Überführung von 3DX-Configuration-Rules in SAP-Beziehungswissen.',
+          solution: 'Mitarbeit an der Schnittstelle nach SAP PDMI und an der Überführung von 3DX-Configuration-Rules in SAP-Beziehungswissen.',
           result: 'Engineering-Daten fließen automatisiert aus dem CAD-Umfeld in SAP.',
-          tech: ['SAP PDMI', '3DEXPERIENCE', 'ABAP OO'],
+          tech: ['SAP PDMI', '3DEXPERIENCE', 'Variantenkonfiguration'],
         },
         {
           period: '2024',
@@ -185,7 +195,7 @@ export const content: Record<Locale, Content> = {
           industry: 'Anlagenbau DE',
           role: 'Solution Architect',
           challenge: 'Lieferanten benötigten Unterstützung im Paketierungsprozess.',
-          solution: 'Konzeption und Entwicklung mehrerer Apps (Backend-Services, UI5-Frontends, ABAP RAP) mit Projektverantwortung.',
+          solution: 'Konzeption einer Lösung aus mehreren Fiori-Apps auf Basis des aktuellen SAP-Programmiermodells (ABAP RAP) und Projektverantwortung für die Umsetzung.',
           result: 'Lieferanten arbeiten in eigenen, upgradesicheren Fiori-Apps.',
           tech: ['ABAP RAP', 'Fiori / UI5', 'OData'],
         },
@@ -193,21 +203,21 @@ export const content: Record<Locale, Content> = {
           period: '2024–2025',
           title: 'Bereinigung historischer Projektstrukturen in SAP PS',
           industry: 'Maschinenbau DE',
-          role: 'Senior Developer',
+          role: 'Senior Consultant',
           challenge: 'Über Jahre gewachsene Projektbestände machten Standardtransaktionen und Fiori-Apps kaum noch nutzbar.',
-          solution: 'Reports zur automatisierten Identifikation und Kennzeichnung archivierungsfähiger Projekte, PSP-Elemente und Netzpläne.',
+          solution: 'Konzept zur automatisierten Identifikation und Kennzeichnung archivierungsfähiger Projekte, PSP-Elemente und Netzpläne als Vorbereitung der SAP-Standardarchivierung.',
           result: 'Große Altbestände bereinigt, Datenvolumen reduziert, Performance spürbar verbessert.',
-          tech: ['SAP PS', 'ABAP', 'Archivierung'],
+          tech: ['SAP PS', 'Archivierung', 'Datenbereinigung'],
         },
         {
           period: 'seit 2017',
           title: 'Stammdaten-Integration SAP → PIM-System',
           industry: 'Elektrogeräte DE',
-          role: 'Projektverantwortlicher & Lead Developer',
+          role: 'Projektverantwortlicher & Solution Architect',
           challenge: 'Material-, Dokument- und Klassifizierungsdaten sollten in ein externes PIM übertragen werden.',
-          solution: 'Extraktion als XML, Übertragung per REST und automatische Erkennung von Änderungen in SAP.',
+          solution: 'Konzeption der Datenübertragung per XML und REST mit automatischer Erkennung von Änderungen in SAP.',
           result: 'Die Stammdaten stehen konsistent und mit allen Objektbeziehungen im PIM bereit.',
-          tech: ['REST', 'XML', 'Materialstamm', 'DVS', 'ABAP OO'],
+          tech: ['Materialstamm', 'DVS', 'Klassifizierung', 'REST', 'XML'],
         },
         {
           period: '2020',
@@ -215,7 +225,7 @@ export const content: Record<Locale, Content> = {
           industry: 'Automobilindustrie DE',
           role: 'Solution Architect',
           challenge: 'Zeichnungen aus dem DVS wurden manuell heruntergeladen und per Mail an Zulieferer verteilt.',
-          solution: 'Automatischer Up- und Download von Dokumentstrukturen in Collaborations von SAP IPD.',
+          solution: 'Konzept für den automatisierten Austausch von Dokumentstrukturen mit Collaborations in SAP IPD.',
           result: 'Gesteuerte Verteilung und gemeinsame Datenbasis mit Zulieferern.',
           tech: ['SAP BTP', 'SAP IPD', 'REST', 'OAuth 2.0'],
         },
@@ -223,7 +233,7 @@ export const content: Record<Locale, Content> = {
     },
     contact: {
       title: 'Kontakt',
-      intro: 'Sie planen ein SAP-PLM- oder Stammdatenprojekt oder brauchen Unterstützung bei Architektur und Entwicklung? Ich freue mich auf Ihre Nachricht.',
+      intro: 'Sie planen ein SAP-PLM- oder Stammdatenprojekt oder suchen Unterstützung bei Konzeption und Lösungsarchitektur? Ich freue mich auf Ihre Nachricht.',
       email: 'E-Mail',
       linkedin: 'LinkedIn',
       network: {
@@ -250,8 +260,18 @@ export const content: Record<Locale, Content> = {
         button: 'Kalender laden',
       },
     },
+    comingSoon: {
+      eyebrow: 'SAP PLM · ERP · Produktdaten',
+      title: 'Hier entsteht etwas Neues.',
+      role: 'SAP-Berater & Lösungsarchitekt',
+      lead: 'Ab dem 1. Januar 2027 finden Sie hier alles über meine Beratung rund um SAP PLM, Produkt- und Stammdaten und durchgängige Engineering-Prozesse, von der Analyse bis zum Go-live.',
+      launch: 'Start am 1. Januar 2027',
+      units: { days: 'Tage', hours: 'Stunden', minutes: 'Minuten', seconds: 'Sekunden' },
+      contactTitle: 'Schon jetzt sprechen?',
+      contactIntro: 'Sie planen ein Projekt ab 2027? Ich freue mich auf Ihre Nachricht.',
+    },
     footer: { imprint: 'Impressum', privacy: 'Datenschutz', rights: 'Alle Rechte vorbehalten.' },
-    ui: { toggleTheme: 'Farbschema wechseln', toggleLang: 'Switch to English', backHome: 'Zur Startseite' },
+    ui: { toggleLang: 'Switch to English', backHome: 'Zur Startseite' },
   },
 
   en: {
@@ -260,24 +280,24 @@ export const content: Record<Locale, Content> = {
       eyebrow: 'SAP PLM · ERP · Product Data',
       title: 'End-to-end SAP solutions from engineering to production.',
       lead:
-        'I am Johann Breitenbücher, a freelance principal consultant, solution architect and developer. I bring engineering business processes and clean SAP technology together, from concept and architecture to implementation.',
+        'I am Johann Breitenbücher, a freelance SAP consultant and solution architect. I guide companies end to end, from process analysis through concept and solution architecture to a successful go-live. Grounded in the business processes, with the technical depth that makes concepts work in practice.',
       ctaPrimary: 'Start a project',
       ctaSecondary: 'Reference projects',
     },
     stats: [
-      { value: '10+', label: 'years of SAP consulting & development' },
+      { value: '10+', label: 'years of SAP consulting in PLM' },
       { value: '5', label: 'industries, from automotive to medical devices' },
-      { value: 'E2E', label: 'concept, architecture & delivery from one source' },
+      { value: 'E2E', label: 'guidance from analysis to go-live' },
     ],
     about: {
       title: 'Profile',
       paragraphs: [
-        'For more than ten years I have worked as an SAP consultant and developer on product data and engineering processes in SAP PLM. My focus is on end-to-end solutions from design to manufacturing.',
-        'I take responsibility for the full solution lifecycle: functional and technical design, customizing, architecture, implementation and further development. My clients include leading companies in machinery and plant engineering, automotive, medical technology, chemicals and electrical industries.',
+        'For more than ten years I have advised companies on product data and engineering processes in SAP PLM. My focus is on end-to-end solutions from design to manufacturing.',
+        'I guide projects through their full lifecycle: requirements analysis, functional and technical design, solution architecture and customizing, through to steering and quality assurance of the implementation. Because I understand SAP technology in detail, my concepts stay realistic and robust. My clients include leading companies in machinery and plant engineering, automotive, medical technology, chemicals and electrical industries.',
         'For several years I was also product owner of an SAP standard product for role-based material master maintenance, which runs in production at several customers.',
       ],
       facts: [
-        { label: 'Role', value: 'Principal Consultant, Solution Architect & Developer' },
+        { label: 'Role', value: 'SAP Consultant & Solution Architect (Principal Consultant)' },
         { label: 'Industries', value: 'Machinery & plant engineering, automotive, medical devices, chemicals, electrical appliances' },
         { label: 'Education', value: 'M.Sc. Business Informatics (DHBW CAS Heilbronn), B.Sc. Business Informatics (DHBW Mannheim)' },
         { label: 'Languages', value: 'German (native), English (fluent), Russian (fluent)' },
@@ -285,45 +305,45 @@ export const content: Record<Locale, Content> = {
     },
     services: {
       title: 'Services',
-      intro: 'Holistic support, from process analysis and solution architecture to productive implementation.',
+      intro: 'Consulting and guidance from one source, from process analysis and solution architecture to go-live.',
       items: [
         {
           icon: 'architecture',
-          title: 'PLM consulting & solution architecture',
-          text: 'Designing end-to-end engineering processes in SAP standard, future-proof and close to clean core.',
+          title: 'PLM process consulting',
+          text: 'Analysing and designing end-to-end engineering processes in SAP standard, future-proof and close to clean core.',
           points: ['Product structure management & variant configuration (iPPE)', 'EBOM/MBOM separation with GSS', 'Change management & workflows'],
         },
         {
           icon: 'data',
           title: 'Product & master data management',
-          text: 'Clean master data as the foundation of stable processes, from governance to automated maintenance.',
+          text: 'Clean master data as the foundation of stable processes: advice from governance to automated maintenance.',
           points: ['Material master, DMS, classification, BOMs', 'SAP MDG & Business Partner', 'Data quality, harmonization & mass changes'],
         },
         {
-          icon: 'dev',
-          title: 'SAP development',
-          text: 'Maintainable, upgrade-safe implementations based on current SAP programming models.',
-          points: ['ABAP OO, ABAP RAP, CDS views', 'SAP Fiori / UI5 / Fiori Elements, OData', 'Extensions: BAdIs, in-app & side-by-side'],
+          icon: 'concept',
+          title: 'Solution architecture & technical design',
+          text: 'Sound architecture decisions and concepts that can be implemented cleanly and upgrade-safe.',
+          points: ['Fit-gap analyses & solution design', 'Extension & clean core concepts (in-app, side-by-side, SAP BTP)', 'Quality assurance & implementation guidance'],
         },
         {
           icon: 'integration',
           title: 'Integration & S/4HANA transformation',
-          text: 'Connecting CAD/PLM and third-party systems, and moving custom code safely to S/4HANA.',
-          points: ['SAP PDMI, ProNovia, CAD/PLM integration (e.g. 3DEXPERIENCE, Windchill)', 'REST, SOAP, OData, SAP BTP', 'Custom code analysis & migration'],
+          text: 'Integration concepts for CAD/PLM and third-party systems, and moving custom solutions safely to S/4HANA.',
+          points: ['SAP PDMI, ProNovia, CAD/PLM integration (e.g. 3DEXPERIENCE, Windchill)', 'Interface concepts (REST, SOAP, OData, SAP BTP)', 'Custom code analysis & transformation planning'],
         },
       ],
     },
     skills: {
       title: 'Expertise',
-      intro: 'Business process knowledge and technical depth, combined in one person.',
+      intro: 'Business process knowledge and a solid technical understanding, combined in one person.',
       groups: [
         {
           title: 'Functional focus',
           items: ['Material master', 'Document management (DMS)', 'Classification', 'Engineering change (ECN)', 'Bills of material', 'iPPE', 'GSS', 'EBOM/MBOM', 'Business Partner', 'SAP MDG', 'Project System (PS)', 'SAP IPD', 'Advanced Process Management (APM)', 'Data governance'],
         },
         {
-          title: 'Development & platforms',
-          items: ['ABAP / ABAP Objects', 'ABAP RAP', 'CDS views & extensions', 'OData V2/V4', 'SAP Gateway', 'SAP Fiori / UI5', 'Fiori Elements', 'Web Dynpro ABAP', 'SAP S/4HANA', 'SAP BTP', 'Adobe Forms', 'Clean core'],
+          title: 'Technologies & platforms',
+          items: ['SAP S/4HANA', 'SAP BTP', 'Clean core', 'Extension concepts (in-app, side-by-side)', 'SAP Fiori / UI5', 'Fiori Elements', 'ABAP RAP', 'CDS views', 'OData V2/V4', 'SAP Gateway'],
         },
         {
           title: 'Integration & transformation',
@@ -340,21 +360,21 @@ export const content: Record<Locale, Content> = {
           period: '2025–2026',
           title: 'Automating Business Partner processes',
           industry: 'Electrical engineering DE',
-          role: 'Solution Architect & Lead Developer',
+          role: 'Solution Architect & Technical Lead',
           challenge: 'Business partners were created and maintained manually across several departments, which meant a lot of coordination, long lead times and quality issues.',
-          solution: 'Process-driven, automated BP creation and changes based on SAP standard APIs, including BP roles and organizational assignments fed by a workflow system.',
+          solution: 'Design of process-driven, automated BP creation and changes based on SAP standard APIs, including BP roles and organizational assignments fed by a workflow system, with responsibility for the implementation.',
           result: 'Much less manual maintenance, faster processing and higher data quality.',
-          tech: ['S/4HANA', 'BP APIs (CVI, BUPA)', 'ABAP OO', 'OData'],
+          tech: ['S/4HANA', 'Business Partner', 'BP APIs (CVI, BUPA)', 'OData'],
         },
         {
           period: '2025–2026',
           title: 'S/4HANA migration of custom PLM solutions',
           industry: 'Electronics industry USA',
-          role: 'Solution Architect & Lead Developer',
+          role: 'Solution Architect & Technical Lead',
           challenge: 'Many custom PLM applications and interfaces had to be assessed for S/4HANA compatibility.',
-          solution: 'Technical analysis of custom developments, identification of required changes and their implementation, focusing on SOAP-based enterprise services.',
+          solution: 'Technical analysis of custom solutions, assessment of required changes and steering of their implementation, focusing on SOAP-based enterprise services.',
           result: 'Critical PLM processes are ready for the transformation, with reduced technical risk.',
-          tech: ['S/4HANA', 'SAP PLM', 'Enterprise Services', 'SOAP', 'ATC'],
+          tech: ['S/4HANA', 'SAP PLM', 'Enterprise Services', 'SOAP', 'Custom Code Management'],
         },
         {
           period: '2023–2024',
@@ -362,17 +382,17 @@ export const content: Record<Locale, Content> = {
           industry: 'Mechanical engineering DE',
           role: 'Solution Architect',
           challenge: 'Engineering and manufacturing BOMs were to be kept separate yet synchronized.',
-          solution: 'Automatic EBOM creation, generation and reconciliation of GSS SyncUnits with conflict handling, synchronization via APM processes and custom UI5 apps.',
+          solution: 'Solution design for automatic EBOM creation, reconciliation of GSS SyncUnits with conflict handling and synchronization via APM processes, complemented by custom Fiori apps.',
           result: 'Both BOMs stay consistent without manual reconciliation, and data quality has improved.',
-          tech: ['SAP GSS', 'BOM', 'APM', 'ABAP OO', 'UI5'],
+          tech: ['SAP GSS', 'BOM', 'EBOM/MBOM', 'APM', 'Fiori'],
         },
         {
           period: 'since 2022',
           title: 'Engineering change processes with APM',
           industry: 'Automotive DE',
-          role: 'Senior Consultant & Developer',
+          role: 'Senior Consultant',
           challenge: 'Change processes were to be triggered from an external PLM system, driven by SAP data (MDG, ECN, forms) and monitored externally.',
-          solution: 'Integration of MDG change requests, a process data analytics service, triggers from the PLM system and automated generation of Adobe forms.',
+          solution: 'Design of the integration of MDG change requests, a process data analytics service, the integration point to the PLM system and automatically generated process forms.',
           result: 'The process fits the customer’s needs precisely, and the engagement has been running since 2022.',
           tech: ['APM', 'SAP MDG', 'Fiori Elements', 'OData', 'UI5'],
         },
@@ -380,11 +400,11 @@ export const content: Record<Locale, Content> = {
           period: '2024–2025',
           title: 'Integration 3DEXPERIENCE ↔ SAP PDMI',
           industry: 'Automotive UK',
-          role: 'Senior Developer, integration team',
+          role: 'Senior Consultant, integration team',
           challenge: 'Design data from 3DEXPERIENCE had to arrive in SAP without manual rework.',
-          solution: 'Implementation of interface components to SAP PDMI and conversion of 3DX configuration rules into SAP object dependencies.',
+          solution: 'Contribution to the SAP PDMI interface and to converting 3DX configuration rules into SAP object dependencies.',
           result: 'Engineering data flows automatically from CAD into SAP.',
-          tech: ['SAP PDMI', '3DEXPERIENCE', 'ABAP OO'],
+          tech: ['SAP PDMI', '3DEXPERIENCE', 'Variant configuration'],
         },
         {
           period: '2024',
@@ -392,7 +412,7 @@ export const content: Record<Locale, Content> = {
           industry: 'Plant engineering DE',
           role: 'Solution Architect',
           challenge: 'Suppliers needed support in the packaging process.',
-          solution: 'Design and development of several apps (backend services, UI5 front ends, ABAP RAP), with overall delivery responsibility.',
+          solution: 'Design of a solution made up of several Fiori apps based on the current SAP programming model (ABAP RAP), with overall delivery responsibility.',
           result: 'Suppliers work in their own upgrade-safe Fiori apps.',
           tech: ['ABAP RAP', 'Fiori / UI5', 'OData'],
         },
@@ -400,21 +420,21 @@ export const content: Record<Locale, Content> = {
           period: '2024–2025',
           title: 'Clean-up of legacy project structures in SAP PS',
           industry: 'Mechanical engineering DE',
-          role: 'Senior Developer',
+          role: 'Senior Consultant',
           challenge: 'Project data that had grown over many years made standard transactions and Fiori apps nearly unusable.',
-          solution: 'Reports that automatically identify and flag archivable projects, WBS elements and networks.',
+          solution: 'Concept for automatically identifying and flagging archivable projects, WBS elements and networks in preparation for SAP standard archiving.',
           result: 'Large legacy volumes cleaned up, less data and noticeably better performance.',
-          tech: ['SAP PS', 'ABAP', 'Archiving'],
+          tech: ['SAP PS', 'Archiving', 'Data clean-up'],
         },
         {
           period: 'since 2017',
           title: 'Master data integration SAP → PIM system',
           industry: 'Electrical appliances DE',
-          role: 'Project Lead & Lead Developer',
+          role: 'Project Lead & Solution Architect',
           challenge: 'Material, document and classification data had to be transferred to an external PIM.',
-          solution: 'Extraction as XML, transfer via REST and automatic change detection in SAP.',
+          solution: 'Design of the data transfer via XML and REST with automatic change detection in SAP.',
           result: 'Master data is available in the PIM consistently, with all object relationships intact.',
-          tech: ['REST', 'XML', 'Material master', 'DMS', 'ABAP OO'],
+          tech: ['Material master', 'DMS', 'Classification', 'REST', 'XML'],
         },
         {
           period: '2020',
@@ -422,7 +442,7 @@ export const content: Record<Locale, Content> = {
           industry: 'Automotive DE',
           role: 'Solution Architect',
           challenge: 'Drawings from DMS were downloaded manually and emailed to suppliers.',
-          solution: 'Automatic upload and download of document structures to and from SAP IPD collaborations.',
+          solution: 'Concept for the automated exchange of document structures with SAP IPD collaborations.',
           result: 'Controlled distribution and a shared data basis with suppliers.',
           tech: ['SAP BTP', 'SAP IPD', 'REST', 'OAuth 2.0'],
         },
@@ -430,12 +450,12 @@ export const content: Record<Locale, Content> = {
     },
     contact: {
       title: 'Contact',
-      intro: 'Planning an SAP PLM or master data project, or need help with architecture and development? I look forward to hearing from you.',
+      intro: 'Planning an SAP PLM or master data project, or looking for support with concept and solution architecture? I look forward to hearing from you.',
       email: 'Email',
       linkedin: 'LinkedIn',
       network: {
         title: 'Partner network',
-        text: 'Larger initiatives or topics beyond my focus? I work with a network of experienced SAP and PLM consultants, for example in  logistics, SAP projectsystem (PS) or on the PLM/CAD system side. Together we can put together the right team for your project, or I can recommend the right people to talk to.',
+        text: 'Larger initiatives or topics beyond my focus? I work with a network of experienced SAP and PLM consultants, for example in logistics, SAP Project System (PS) or on the PLM/CAD system side. Together we can put together the right team for your project, or I can recommend the right people to talk to.',
       },
       form: {
         name: 'Name',
@@ -457,7 +477,17 @@ export const content: Record<Locale, Content> = {
         button: 'Load calendar',
       },
     },
+    comingSoon: {
+      eyebrow: 'SAP PLM · ERP · Product Data',
+      title: 'Something new is coming.',
+      role: 'SAP Consultant & Solution Architect',
+      lead: 'From 1 January 2027 you will find everything about my consulting on SAP PLM, product and master data and end-to-end engineering processes here, from analysis to go-live.',
+      launch: 'Launching 1 January 2027',
+      units: { days: 'Days', hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds' },
+      contactTitle: 'Want to talk already?',
+      contactIntro: 'Planning a project for 2027? I look forward to hearing from you.',
+    },
     footer: { imprint: 'Legal notice', privacy: 'Privacy', rights: 'All rights reserved.' },
-    ui: { toggleTheme: 'Toggle color scheme', toggleLang: 'Auf Deutsch umschalten', backHome: 'Back to home' },
+    ui: { toggleLang: 'Auf Deutsch umschalten', backHome: 'Back to home' },
   },
 }

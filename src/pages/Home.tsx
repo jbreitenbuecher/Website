@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, Boxes, ChevronDown, CodeXml, Database, Mail, Network, Users } from 'lucide-react'
+import { ArrowRight, Boxes, ChevronDown, DraftingCompass, Database, Mail, Network, Users } from 'lucide-react'
 import { site, type Locale } from '@/config'
 import { content, type Service } from '@/content'
 import { useReveal } from '@/lib/useReveal'
@@ -10,7 +10,7 @@ import { LinkedInIcon } from '@/components/icons'
 const serviceIcons: Record<Service['icon'], typeof Boxes> = {
   architecture: Boxes,
   data: Database,
-  dev: CodeXml,
+  concept: DraftingCompass,
   integration: Network,
 }
 
@@ -36,8 +36,10 @@ export function Home({ locale }: { locale: Locale }) {
           className="pointer-events-none absolute inset-0 opacity-[0.5] [background-image:linear-gradient(var(--line)_1px,transparent_1px),linear-gradient(90deg,var(--line)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"
         />
         <div className="relative mx-auto max-w-6xl px-5 pt-20 pb-16 md:pt-28 md:pb-24">
+          <div className="grid items-center gap-12 md:grid-cols-[1.45fr_1fr] lg:gap-16">
+          <div>
           <p className="reveal text-sm font-semibold uppercase tracking-[0.18em] text-accent">{t.hero.eyebrow}</p>
-          <h1 className="reveal mt-5 max-w-4xl text-4xl font-bold leading-[1.1] tracking-tight text-balance sm:text-5xl md:text-6xl">
+          <h1 className="reveal mt-5 max-w-4xl text-4xl font-bold leading-[1.1] tracking-tight text-balance sm:text-5xl lg:text-6xl">
             {t.hero.title}
           </h1>
           <p className="reveal mt-6 max-w-2xl text-lg leading-8 text-muted">{t.hero.lead}</p>
@@ -60,6 +62,19 @@ export function Home({ locale }: { locale: Locale }) {
               {t.hero.ctaSecondary}
             </a>
           </div>
+          </div>
+
+          <figure className="reveal relative mx-auto w-full max-w-xs md:max-w-sm">
+            <div aria-hidden className="absolute -right-3 -bottom-3 h-full w-full rounded-2xl border-2 border-accent" />
+            <img
+              src={`${import.meta.env.BASE_URL}portrait.jpg`}
+              alt={site.name}
+              width={1000}
+              height={1250}
+              className="relative aspect-[4/5] w-full rounded-2xl object-cover object-top shadow-2xl"
+            />
+          </figure>
+          </div>
 
           <dl className="reveal mt-16 grid gap-6 border-t border-line pt-10 sm:grid-cols-3">
             {t.stats.map((s) => (
@@ -74,7 +89,7 @@ export function Home({ locale }: { locale: Locale }) {
       </section>
 
       {/* PROFIL */}
-      <section id="about" className="border-t border-line bg-card/60 py-20 md:py-28">
+      <section id="about" className="surface-cream py-20 md:py-28">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[1.3fr_1fr]">
           <div>
             <SectionHead title={t.about.title} />
@@ -85,7 +100,7 @@ export function Home({ locale }: { locale: Locale }) {
           <dl className="reveal self-start divide-y divide-line rounded-2xl border border-line bg-card p-2 shadow-sm">
             {t.about.facts.map((f) => (
               <div key={f.label} className="p-4">
-                <dt className="text-xs font-semibold uppercase tracking-wider text-accent">{f.label}</dt>
+                <dt className="text-xs font-semibold uppercase tracking-wider text-accent-text">{f.label}</dt>
                 <dd className="mt-1.5 leading-7">{f.value}</dd>
               </div>
             ))}
@@ -123,16 +138,16 @@ export function Home({ locale }: { locale: Locale }) {
       </section>
 
       {/* KOMPETENZEN */}
-      <section id="skills" className="border-y border-line bg-card/60 py-20 md:py-28">
+      <section id="skills" className="surface-cream py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-5">
           <SectionHead title={t.skills.title} intro={t.skills.intro} />
           <div className="grid gap-10 lg:grid-cols-3">
             {t.skills.groups.map((g) => (
               <div key={g.title} className="reveal">
-                <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-accent">{g.title}</h3>
+                <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-accent-text">{g.title}</h3>
                 <ul className="flex flex-wrap gap-2">
                   {g.items.map((i) => (
-                    <li key={i} className="rounded-md border border-line bg-bg px-3 py-1.5 text-sm">{i}</li>
+                    <li key={i} className="rounded-md border border-line bg-card px-3 py-1.5 text-sm">{i}</li>
                   ))}
                 </ul>
               </div>
@@ -145,7 +160,7 @@ export function Home({ locale }: { locale: Locale }) {
       <Projects locale={locale} />
 
       {/* KONTAKT */}
-      <section id="contact" className="border-t border-line bg-card/60 py-20 md:py-28">
+      <section id="contact" className="py-20 md:py-28">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[1fr_1.3fr]">
           <div>
             <SectionHead title={t.contact.title} intro={t.contact.intro} />
@@ -171,7 +186,7 @@ export function Home({ locale }: { locale: Locale }) {
                 </li>
               )}
             </ul>
-            <div className="reveal mt-10 rounded-2xl border border-line bg-bg p-5">
+            <div className="reveal mt-10 rounded-2xl border border-line bg-card p-5">
               <h3 className="flex items-center gap-2 font-semibold">
                 <Users className="h-5 w-5 text-brand" /> {t.contact.network.title}
               </h3>
@@ -199,7 +214,7 @@ function Projects({ locale }: { locale: Locale }) {
   const visible = showAll ? t.items : t.items.slice(0, 4)
 
   return (
-    <section id="projects" className="py-20 md:py-28">
+    <section id="projects" className="border-t border-line py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5">
         <SectionHead title={t.title} intro={t.intro} />
         <div className="grid gap-5 md:grid-cols-2">

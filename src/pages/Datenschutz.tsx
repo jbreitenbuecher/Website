@@ -25,7 +25,7 @@ export function Datenschutz({ locale }: { locale: Locale }) {
 
 function DatenschutzDe() {
   return (
-    <article className="legal mx-auto max-w-3xl px-5 py-16 md:py-24">
+    <article className="legal surface-cream px-5 py-16 md:py-24"><div className="mx-auto max-w-3xl">
       <h1 className="text-3xl font-bold tracking-tight md:text-4xl">Datenschutzerklärung</h1>
       <p className="mt-3 text-sm">Stand: {UPDATED.de}</p>
 
@@ -146,13 +146,13 @@ function DatenschutzDe() {
         Diese Website nutzt aus Sicherheitsgründen eine SSL-/TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie an „https://“ in
         der Adresszeile Ihres Browsers.
       </p>
-    </article>
+    </div></article>
   )
 }
 
 function PrivacyEn() {
   return (
-    <article className="legal mx-auto max-w-3xl px-5 py-16 md:py-24">
+    <article className="legal surface-cream px-5 py-16 md:py-24"><div className="mx-auto max-w-3xl">
       <h1 className="text-3xl font-bold tracking-tight md:text-4xl">Privacy policy</h1>
       <p className="mt-3 text-sm">Last updated: {UPDATED.en}. This is a translation; the German version is legally binding.</p>
 
@@ -232,6 +232,6 @@ function PrivacyEn() {
 
       <h2>{site.bookingsUrl ? '10' : '9'}. SSL/TLS encryption</h2>
       <p>This website uses SSL/TLS encryption, recognisable by “https://” in your browser’s address bar.</p>
-    </article>
+    </div></article>
   )
 }

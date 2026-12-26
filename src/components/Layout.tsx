@@ -1,8 +1,9 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowRight, Menu, X } from 'lucide-react'
 import { site, type Locale } from '@/config'
 import { content } from '@/content'
 import { usePrefs } from '@/lib/prefs'
+import { useLaunched } from '@/lib/launch'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -18,13 +19,18 @@ export function Logo() {
 }
 
 export function Layout({ title, children }: { title?: (l: Locale) => string; children: (locale: Locale) => ReactNode }) {
-  const { theme, setTheme, locale, setLocale } = usePrefs()
+  const { locale, setLocale } = usePrefs()
   const [open, setOpen] = useState(false)
+  const launched = useLaunched()
   const t = content[locale]
 
   useEffect(() => {
-    document.title = title ? `${title(locale)} | ${site.brand}` : `${site.brand} | SAP PLM, ERP & Produktdaten`
-  }, [locale, title])
+    document.title = title
+      ? `${title(locale)} | ${site.brand}`
+      : launched
+        ? `${site.brand} | SAP PLM, ERP & Produktdaten`
+        : `${site.brand} | ${locale === 'de' ? 'Bald online' : 'Coming soon'}`
+  }, [locale, title, launched])
 
   const links = [
     { href: '#about', label: t.nav.about },
@@ -42,14 +48,24 @@ export function Layout({ title, children }: { title?: (l: Locale) => string; chi
       <header className="sticky top-0 z-50 border-b border-line/70 bg-bg/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
           <Logo />
+          {launched && (
           <nav className="hidden items-center gap-7 md:flex" aria-label="Hauptnavigation">
-            {links.map((l) => (
+            {links.slice(0, -1).map((l) => (
               <a key={l.href} href={`${BASE}${l.href}`} className="text-sm text-muted transition hover:text-fg">
                 {l.label}
               </a>
             ))}
           </nav>
-          <div className="flex items-center gap-1">
+          )}
+          <div className="flex items-center gap-2">
+            {launched && (
+            <a
+              href={`${BASE}#contact`}
+              className="hidden items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-brand-fg transition hover:brightness-110 sm:inline-flex"
+            >
+              {t.nav.contact} <ArrowRight className="h-4 w-4" />
+            </a>
+            )}
             <button
               type="button"
               onClick={() => setLocale(locale === 'de' ? 'en' : 'de')}
@@ -58,14 +74,7 @@ export function Layout({ title, children }: { title?: (l: Locale) => string; chi
             >
               {locale === 'de' ? 'EN' : 'DE'}
             </button>
-            <button
-              type="button"
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="rounded-md p-2 text-muted transition hover:bg-subtle hover:text-fg"
-              aria-label={t.ui.toggleTheme}
-            >
-              {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
+            {launched && (
             <button
               type="button"
               onClick={() => setOpen(!open)}
@@ -75,9 +84,10 @@ export function Layout({ title, children }: { title?: (l: Locale) => string; chi
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
+            )}
           </div>
         </div>
-        {open && (
+        {launched && open && (
           <nav className="border-t border-line bg-bg px-5 py-3 md:hidden" aria-label="Mobile Navigation">
             {links.map((l) => (
               <a key={l.href} href={`${BASE}${l.href}`} onClick={() => setOpen(false)} className="block py-2.5 text-muted hover:text-fg">

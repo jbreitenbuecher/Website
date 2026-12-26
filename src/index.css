@@ -1,8 +1,7 @@
 @import 'tailwindcss';
 
-@custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
+@theme inline {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --color-bg: var(--bg);
   --color-fg: var(--fg);
@@ -13,32 +12,50 @@
   --color-brand: var(--brand);
   --color-brand-fg: var(--brand-fg);
   --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
 }
 
+/*
+ * Farbregel 60-30-10:
+ *   60 % Navy  #14213D – Grundfläche (Standard)
+ *   30 % Cream #F4EDE0 – Abschnitte mit .surface-cream und Schrift auf Navy
+ *   10 % Coral #FF6B5B – Buttons (Kontakt, CTAs) und Fokuspunkte
+ * Coral wird auf Cream NICHT als Textfarbe genutzt (Kontrast zu gering) -> --accent-text.
+ */
 :root {
-  --bg: #f7f9fa;
-  --fg: #0f2530;
-  --muted: #4d6470;
-  --subtle: #e8eef1;
-  --card: #ffffff;
-  --line: #dbe4e8;
-  --brand: #1f4e5f;
-  --brand-fg: #ffffff;
-  --accent: #2b8a9e;
-  color-scheme: light;
+  --navy: #14213d;
+  --cream: #f4ede0;
+  --coral: #ff6b5b;
 }
 
-.dark {
-  --bg: #0b161c;
-  --fg: #e6eef1;
-  --muted: #9bb0b9;
-  --subtle: #12232b;
-  --card: #10202a;
-  --line: #1f3540;
-  --brand: #5fb3c6;
-  --brand-fg: #06161c;
-  --accent: #7fcbdc;
+:root, .surface-navy {
+  --bg: var(--navy);
+  --fg: var(--cream);
+  --muted: color-mix(in srgb, var(--cream) 72%, var(--navy));
+  --card: #1a2a4b;
+  --subtle: #22335a;
+  --line: #2c3d64;
+  --brand: var(--coral);
+  --brand-fg: var(--navy);
+  --accent: var(--coral);
+  --accent-text: var(--coral);
   color-scheme: dark;
+}
+
+.surface-cream {
+  --bg: var(--cream);
+  --fg: var(--navy);
+  --muted: color-mix(in srgb, var(--navy) 75%, var(--cream));
+  --card: #fbf8f2;
+  --subtle: #ebe2d1;
+  --line: #dccfb8;
+  --brand: var(--coral);
+  --brand-fg: var(--navy);
+  --accent: var(--coral);
+  --accent-text: var(--navy);
+  color-scheme: light;
+  background-color: var(--bg);
+  color: var(--fg);
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
@@ -59,4 +76,4 @@ body { @apply bg-bg text-fg font-sans antialiased; }
 .legal p, .legal li { @apply leading-7 text-muted; }
 .legal p + p { @apply mt-3; }
 .legal ul { @apply list-disc pl-6 space-y-1 my-3; }
-.legal a { @apply text-brand underline underline-offset-2; }
+.legal a { @apply text-accent-text underline decoration-accent underline-offset-2; }

@@ -94,7 +94,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
         <span>
           {withLink(
             t.privacy,
-            <a href={`${import.meta.env.BASE_URL}datenschutz/`} className="text-brand underline underline-offset-2">{t.privacyLink}</a>,
+            <a href={`${import.meta.env.BASE_URL}datenschutz/`} className="text-accent-text underline decoration-accent underline-offset-2">{t.privacyLink}</a>,
           )}
         </span>
       </label>

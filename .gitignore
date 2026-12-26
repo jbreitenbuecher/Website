@@ -5,3 +5,6 @@ dist
 .env
 .env.*
 *.tsbuildinfo
+
+# Original-Bilder (nicht veröffentlichen)
+_originals/

@@ -23,7 +23,7 @@ export function Impressum({ locale }: { locale: Locale }) {
   const vat = site.legal.vatId
   if (locale === 'en') {
     return (
-      <article className="legal mx-auto max-w-3xl px-5 py-16 md:py-24">
+      <article className="legal surface-cream px-5 py-16 md:py-24"><div className="mx-auto max-w-3xl">
         <h1 className="text-3xl font-bold tracking-tight md:text-4xl">Legal notice</h1>
         <p className="mt-3 text-sm">Information pursuant to Section 5 of the German Digital Services Act (DDG). The German version is legally binding.</p>
 
@@ -42,12 +42,12 @@ export function Impressum({ locale }: { locale: Locale }) {
 
         <h2>Consumer dispute resolution</h2>
         <p>I am neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.</p>
-      </article>
+      </div></article>
     )
   }
 
   return (
-    <article className="legal mx-auto max-w-3xl px-5 py-16 md:py-24">
+    <article className="legal surface-cream px-5 py-16 md:py-24"><div className="mx-auto max-w-3xl">
       <h1 className="text-3xl font-bold tracking-tight md:text-4xl">Impressum</h1>
 
       <h2>Angaben gemäß § 5 DDG</h2>
@@ -65,6 +65,6 @@ export function Impressum({ locale }: { locale: Locale }) {
 
       <h2>Verbraucherstreitbeilegung</h2>
       <p>Ich bin nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
-    </article>
+    </div></article>
   )
 }

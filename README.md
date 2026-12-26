@@ -14,7 +14,7 @@ Ohne Cookies und Tracking, Schriftarten lokal eingebunden (kein Google Fonts).
 | `src/pages/Impressum.tsx` | Impressum (§ 5 DDG) |
 | `src/pages/Datenschutz.tsx` | Datenschutzerklärung (DSGVO) |
 | `public/CNAME` | Eigene Domain für GitHub Pages |
-| `.github/workflows/deploy.yml` | Automatisches Deployment bei Push auf `main` |
+| `.github/workflows/deploy.yml` | Automatisches Deployment bei Push auf `master`/`main` |
 
 ## Lokal entwickeln
 
@@ -34,17 +34,25 @@ npm run todo     # listet noch offene Angaben in src/config.ts
 - [ ] Web3Forms Access Key `web3formsAccessKey`: auf https://web3forms.com mit der Kontakt-Mailadresse erzeugen, dort auch den Auftragsverarbeitungsvertrag (DPA) prüfen/abschließen
 - [ ] Optional: Microsoft-Bookings-URL `bookingsUrl`. Der Kalender erscheint dann automatisch (Zwei-Klick-Einbettung), die Datenschutzerklärung ergänzt den Bookings-Abschnitt automatisch
 
+## Go-live am 1. Januar 2027 („Coming soon“)
+
+Bis **1.1.2027, 00:00 Uhr (MEZ)** zeigt die Startseite eine Übergangsseite mit Countdown, Kontaktformular und E-Mail.
+Danach erscheint automatisch die vollständige Website, in offenen Tabs ohne Neuladen. Impressum und Datenschutz sind jederzeit erreichbar.
+
+- Zeitpunkt: `LAUNCH_AT` in `src/lib/launch.ts`
+- Vorschau der echten Seite lokal: `npm run dev` → http://localhost:5173/?preview
+- Die Umschaltung passiert im Browser. Der Inhalt der vollständigen Seite steckt also schon vorher im JavaScript-Code (für Besucher nicht sichtbar, für Technikversierte aber auslesbar).
+- Nach dem Go-live kann der Mechanismus bleiben, er greift dann nicht mehr.
+
 ## Veröffentlichen auf GitHub Pages mit eigener Domain
 
 1. **Repository anlegen** auf GitHub (z. B. `breitenbuecher-consulting`) und pushen:
    ```bash
-   git branch -M main
-   git remote add origin https://github.com/<github-user>/breitenbuecher-consulting.git
-   git add . && git commit -m "Initiale Website"
-   git push -u origin main
+   git add . && git commit -m "Website"
+   git push
    ```
 2. **Pages aktivieren:** Repo → *Settings → Pages → Build and deployment → Source: „GitHub Actions“*.
-   Der Workflow baut und veröffentlicht die Seite bei jedem Push auf `main`.
+   Der Workflow baut und veröffentlicht die Seite bei jedem Push auf `master` bzw. `main`.
 3. **Domain verifizieren (empfohlen):** GitHub → *Profil-Settings → Pages → Add a domain*. Den angezeigten TXT-Record beim Domain-Anbieter eintragen.
 4. **DNS beim Domain-Anbieter setzen:**
 

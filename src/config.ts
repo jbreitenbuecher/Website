@@ -26,7 +26,7 @@ export const site = {
    * Access Key dort kostenlos mit der Ziel-Mailadresse erzeugen – Nachrichten gehen an diese Adresse.
    * Der Key ist öffentlich und darf im Code stehen.
    */
-  web3formsAccessKey: '', // TODO: Access Key eintragen
+  web3formsAccessKey: 'bf86cfcd-839e-4bb9-91e5-bf778853dee3',
 
   /** Verfügbarkeit (wird im Hero angezeigt) – leer lassen zum Ausblenden */
   availability: {
@@ -36,12 +36,11 @@ export const site = {
 
   /** Angaben für das Impressum (§ 5 DDG) */
   legal: {
-    street: 'TODO Straße Hausnummer', // TODO: ladungsfähige Anschrift (kein Postfach)
-    zip: 'TODO PLZ', // TODO
-    city: 'TODO Ort', // TODO
+    street: 'Abraham-Lincoln-Allee 46',
+    zip: '68309', 
+    city: 'Mannheim', 
     country: 'Deutschland',
-    /** USt-IdNr. nach § 27a UStG – solange leer, wird „beantragt“ angezeigt */
-    vatId: '', // TODO: z. B. 'DE123456789'
+    vatId: 'DE466016067', 
   },
 } as const
 
